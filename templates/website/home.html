@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}
+PhysiDive | Explore. Understand. Discover.
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="eyebrow">
+            A NEW DIMENSION IN PHYSICS EDUCATION
+        </span>
+
+        <h1>Discover the physics<br>behind everything.</h1>
+
+        <p>
+            An intelligent physics learning ecosystem
+            integrating conceptual understanding,
+            mathematical reasoning, interactive laboratories
+            and personalised academic guidance.
+        </p>
+
+        <a class="primary-button" href="#courses">
+            Explore our courses
+        </a>
+
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+
+        <svg viewBox="0 0 500 280">
+            <defs>
+                <pattern id="grid" width="25" height="25"
+                         patternUnits="userSpaceOnUse">
+                    <path d="M25 0H0V25"
+                          fill="none"
+                          stroke="#67d8ef"
+                          opacity=".1"/>
+                </pattern>
+            </defs>
+
+            <rect width="500" height="280"
+                  fill="url(#grid)"/>
+
+            <g fill="none" stroke="#67d8ef"
+               stroke-width="1.8">
+                <ellipse cx="250" cy="140"
+                         rx="180" ry="62"/>
+                <ellipse cx="250" cy="140"
+                         rx="180" ry="62"
+                         transform="rotate(60 250 140)"/>
+                <ellipse cx="250" cy="140"
+                         rx="180" ry="62"
+                         transform="rotate(120 250 140)"/>
+            </g>
+
+            <circle cx="250" cy="140" r="16"
+                    fill="#ffffff"/>
+
+            <g fill="#67d8ef">
+                <circle cx="430" cy="140" r="7"/>
+                <circle cx="190" cy="25" r="7"/>
+                <circle cx="190" cy="255" r="7"/>
+            </g>
+        </svg>
+
+    </div>
+
+</section>
+
+<section class="section" id="courses">
+
+    <span class="eyebrow">PHYSIDIVE ACADEMY</span>
+
+    <h2>Choose your learning journey</h2>
+
+    <p class="muted">
+        Structured physics education for Classes 8–12.
+    </p>
+
+    <div class="course-grid">
+
+        {% for level in levels %}
+
+        <a class="course-card"
+           href="{% url 'website:course_detail' level.grade %}">
+
+            <span class="grade">Class {{ level.grade }}</span>
+
+            <h3>{{ level.title }}</h3>
+
+            <p>
+                {% if level.grade == 8 %}
+                    Foundations of science
+                {% elif level.grade == 9 %}
+                    Motion, force and energy
+                {% elif level.grade == 10 %}
+                    Light and electricity
+                {% elif level.grade == 11 %}
+                    Mathematical foundations
+                {% elif level.grade == 12 %}
+                    Advanced and modern physics
+                {% endif %}
+            </p>
+
+            <span class="course-link">
+                Explore curriculum &rarr;
+            </span>
+
+        </a>
+
+        {% endfor %}
+
+        <article class="course-card ai-card">
+            <span class="grade">PhysiDive AI</span>
+            <h3>Learning Intelligence</h3>
+            <p>Personalised academic guidance.</p>
+            <span class="course-link">In development</span>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <span class="eyebrow">OUR LEARNING ECOSYSTEM</span>
+
+    <h2>Beyond traditional physics education</h2>
+
+    <div class="feature-grid">
+
+        <article class="feature">
+            <h3>Learning Studio</h3>
+            <p>Video lectures and comprehensive physics notes.</p>
+        </article>
+
+        <article class="feature">
+            <h3>Virtual Laboratory</h3>
+            <p>Interactive simulations and scientific experiments.</p>
+        </article>
+
+        <article class="feature">
+            <h3>Practice and Assessment</h3>
+            <p>Conceptual questions and mathematical problem solving.</p>
+        </article>
+
+        <article class="feature">
+            <h3>Artificial Intelligence</h3>
+            <p>Adaptive learning and personalised feedback.</p>
+        </article>
+
+        <article class="feature">
+            <h3>Learning Analytics</h3>
+            <p>Individual academic progress and concept mastery.</p>
+        </article>
+
+        <article class="feature">
+            <h3>Scientific Discovery</h3>
+            <p>Exploration beyond the conventional curriculum.</p>
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}

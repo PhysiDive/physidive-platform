@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}
+Class {{ level.grade }} | PhysiDive
+{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <a class="course-link"
+       href="{% url 'website:home' %}#courses">
+        &larr; All courses
+    </a>
+
+    <div class="course-heading">
+
+        <span class="eyebrow">PHYSIDIVE ACADEMY</span>
+
+        <h1>Class {{ level.grade }}</h1>
+
+        <h2>{{ level.title }}</h2>
+
+        <p class="muted">{{ level.description }}</p>
+
+    </div>
+
+    <h2>Course curriculum</h2>
+
+    <div class="chapter-list">
+
+        {% for chapter in chapters %}
+
+        <article class="course-card">
+            <span class="grade">
+                Chapter {{ chapter.order }}
+            </span>
+
+            <h3>{{ chapter.title }}</h3>
+
+            <p>{{ chapter.description }}</p>
+        </article>
+
+        {% empty %}
+
+        <article class="course-card">
+
+            <h3>Curriculum in preparation</h3>
+
+            <p>
+                Learning sessions, lecture notes,
+                video lectures and interactive experiments
+                will appear here when published.
+            </p>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
