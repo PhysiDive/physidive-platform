@@ -23,3 +23,25 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.username
+
+
+class StudentProfile(models.Model):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="student_profile"
+    )
+
+    academic_level = models.ForeignKey(
+        "curriculum.AcademicLevel",
+        on_delete=models.PROTECT,
+        related_name="students"
+    )
+
+    joined_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return self.user.username

@@ -32,3 +32,23 @@ class PhysiDiveUserAdmin(UserAdmin):
 admin.site.site_header = "PhysiDive Administration"
 admin.site.site_title = "PhysiDive"
 admin.site.index_title = "Platform Management"
+
+
+from .models import StudentProfile
+
+
+@admin.register(StudentProfile)
+class StudentProfileAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "user",
+        "academic_level",
+        "joined_at",
+    )
+
+    list_filter = ("academic_level",)
+
+    search_fields = (
+        "user__username",
+        "user__email",
+    )
