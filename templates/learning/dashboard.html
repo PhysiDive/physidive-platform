@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Student Workspace | PhysiDive
+{% endblock %}
+
+{% block content %}
+
+<div class="student-layout">
+
+    <aside class="student-sidebar">
+
+        <span class="eyebrow">MY WORKSPACE</span>
+
+        <a class="active"
+           href="{% url 'learning:dashboard' %}">
+            Overview
+        </a>
+
+        <a href="#my-learning">My learning</a>
+
+        <span>Video lectures</span>
+        <span>PDF library</span>
+        <span>Virtual laboratories</span>
+        <span>Practice arena</span>
+        <span>Examinations</span>
+        <span>AI tutor</span>
+        <span>My progress</span>
+        <span>Study planner</span>
+
+        <small class="muted">
+            Additional modules in development
+        </small>
+
+        <form method="post"
+              action="{% url 'accounts:logout' %}">
+
+            {% csrf_token %}
+
+            <button class="secondary-button"
+                    type="submit">
+                Sign out
+            </button>
+
+        </form>
+
+    </aside>
+
+    <section class="student-main">
+
+        <span class="eyebrow">
+            YOUR PERSONALISED LEARNING SPACE
+        </span>
+
+        <h2>
+            Welcome, {{ request.user.first_name|default:request.user.username }}
+        </h2>
+
+        {% if profile %}
+
+        <p>
+            Class {{ profile.academic_level.grade }}
+            &middot; {{ profile.academic_level.title }}
+        </p>
+
+        {% endif %}
+
+        <article class="course-card dashboard-hero">
+
+            <span class="eyebrow">
+                YOUR SCIENTIFIC JOURNEY
+            </span>
+
+            <h2>
+                Discover the interconnected world
+                of physics.
+            </h2>
+
+            <p>
+                Explore fundamental principles,
+                mathematical connections and
+                scientific phenomena.
+            </p>
+
+            <svg id="student-network"
+                 viewBox="0 0 800 260"
+                 aria-hidden="true">
+            </svg>
+
+            <a class="primary-button"
+               href="#my-learning">
+                Continue learning
+            </a>
+
+        </article>
+
+        <div class="student-stats">
+
+            <article class="feature">
+                <span class="eyebrow">LEARNING</span>
+                <h3>Learning sessions</h3>
+                <p>Tracking in development</p>
+            </article>
+
+            <article class="feature">
+                <span class="eyebrow">MASTERY</span>
+                <h3>Concept mastery</h3>
+                <p>Not yet assessed</p>
+            </article>
+
+            <article class="feature">
+                <span class="eyebrow">EXPERIMENTS</span>
+                <h3>Virtual laboratories</h3>
+                <p>In development</p>
+            </article>
+
+            <article class="feature">
+                <span class="eyebrow">ASSESSMENTS</span>
+                <h3>Examination performance</h3>
+                <p>Not yet assessed</p>
+            </article>
+
+        </div>
+
+        <article class="course-card">
+
+            <span class="eyebrow">
+                PHYSIDIVE INTELLIGENCE
+            </span>
+
+            <h3>Your AI learning companion</h3>
+
+            <p>
+                Personalised academic guidance,
+                misconception analysis and revision
+                recommendations will appear here
+                once the AI learning engine is
+                integrated.
+            </p>
+
+        </article>
+
+        <section id="my-learning">
+
+            <h2>My learning</h2>
+
+            {% if profile %}
+
+            <a class="course-card"
+               href="{% url 'website:course_detail' profile.academic_level.grade %}">
+
+                <span class="grade">
+                    Class {{ profile.academic_level.grade }}
+                </span>
+
+                <h3>
+                    {{ profile.academic_level.title }}
+                </h3>
+
+                <span class="course-link">
+                    Explore curriculum &rarr;
+                </span>
+
+            </a>
+
+            {% else %}
+
+            <p>
+                Your academic level has not yet
+                been assigned. Please contact
+                PhysiDive administration.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+    </section>
+
+</div>
+
+<script src="{% static 'js/network.js' %}" defer></script>
+
+{% endblock %}

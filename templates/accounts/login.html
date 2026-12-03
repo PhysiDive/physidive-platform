@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Student Login | PhysiDive
+{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="login-panel">
+
+        <img src="{% static 'images/atom.svg' %}"
+             width="65" height="65"
+             alt="PhysiDive">
+
+        <span class="eyebrow">
+            PHYSIDIVE LEARNING
+        </span>
+
+        <h2>Welcome back</h2>
+
+        <p>Continue your scientific learning journey.</p>
+
+        {% if form.errors %}
+        <p class="login-error">
+            Incorrect username or password.
+            Please try again.
+        </p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <input type="hidden"
+                   name="next"
+                   value="{{ next }}">
+
+            <button type="submit"
+                    class="primary-button">
+                Sign in
+            </button>
+        </form>
+
+        <p>Explore. Understand. Discover.</p>
+
+    </div>
+</section>
+
+{% endblock %}
