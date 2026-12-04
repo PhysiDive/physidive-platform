@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}
+Class 10 Physics | PhysiDive
+{% endblock %}
+
+{% block content %}
+
+<section class="academic-studio">
+
+    <span class="eyebrow">
+        PHYSIDIVE ACADEMY / CLASS 10
+    </span>
+
+    <h1>Comprehensive Physics</h1>
+
+    <p class="muted">
+        A structured academic library covering
+        CBSE, ICSE and Cambridge IGCSE physics.
+    </p>
+
+    
+
+    <div class="academic-notice">
+
+        <h3>Academic pathways</h3>
+
+        <div class="curriculum-options">
+
+            {% for curriculum in curricula %}
+
+            <span>{{ curriculum.name }}</span>
+
+            {% endfor %}
+
+        </div>
+
+        <p>
+            Board-specific syllabus filtering is
+            currently under development.
+        </p>
+
+    </div>
+
+    <h2>Course contents</h2>
+
+    <p class="muted">
+        Expand an academic unit to explore
+        its individual chapters.
+    </p>
+
+    <div class="academic-units">
+
+        {% for unit in units %}
+
+        <details class="academic-unit">
+
+            <summary>
+
+                <span class="unit-number">
+                    {{ unit.order|stringformat:"02d" }}
+                </span>
+
+                <span class="unit-heading">
+
+                    <small>ACADEMIC UNIT</small>
+
+                    <strong>{{ unit.title }}</strong>
+
+                    <span class="muted">
+                        {{ unit.chapters.all|length }}
+                        chapters
+                    </span>
+
+                </span>
+
+                <span class="unit-arrow">
+                    &#9662;
+                </span>
+
+            </summary>
+
+            <div class="unit-chapters">
+
+                {% for chapter in unit.chapters.all %}
+
+                <article class="academic-chapter">
+
+                    <span class="chapter-number">
+                        {{ chapter.order|stringformat:"02d" }}
+                    </span>
+
+                    <div>
+
+                        <h3>
+    <a class="chapter-link"
+       href="{% url 'website:class10_chapter' chapter.id %}">
+        {{ chapter.title }}
+    </a>
+</h3>
+
+                        {% if chapter.is_published %}
+
+                        <small>Published</small>
+
+                        {% else %}
+
+                        <small>
+                            Content in preparation
+                        </small>
+
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </details>
+
+        {% empty %}
+
+        <p>Academic units are being prepared.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

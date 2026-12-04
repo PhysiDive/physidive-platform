@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ chapter.title }} | PhysiDive
+{% endblock %}
+
+{% block content %}
+
+<section class="academic-studio">
+
+    <a href="{% url 'website:class10_studio' %}">
+        &larr; Back to Class 10
+    </a>
+
+    <p class="eyebrow">
+        CLASS {{ chapter.level.grade }}
+        / {{ chapter.unit.title }}
+    </p>
+
+    <h1>{{ chapter.title }}</h1>
+
+    <p class="muted">
+        Explore concepts, lectures, practice
+        questions and interactive experiments.
+    </p>
+
+    <div class="academic-units">
+
+        {% for topic in topics %}
+
+        <details class="academic-unit">
+
+            <summary>
+
+                <span class="unit-number">
+                    {{ topic.order }}
+                </span>
+
+                <span class="unit-heading">
+                    <strong>{{ topic.title }}</strong>
+                </span>
+
+                <span class="unit-arrow">
+                    &#9662;
+                </span>
+
+            </summary>
+
+            <div class="unit-chapters">
+
+                
+{% for activity in topic.visible_activities %}
+
+    <a class="activity-row"
+       href="{% url 'website:class10_activity' activity.id %}">
+
+        <span class="activity-symbol">
+            {% if activity.activity_type == "video" %}
+                &#9654;
+            {% elif activity.activity_type == "pdf" %}
+                &#128196;
+            {% elif activity.activity_type == "practice" %}
+                &#9998;
+            {% else %}
+                &#9671;
+            {% endif %}
+        </span>
+
+        <div class="activity-info">
+
+            <strong>
+                {{ topic.order }}.{{ activity.order }}
+                {{ activity.title }}
+            </strong>
+
+            <small>
+                {{ activity.get_activity_type_display }}
+
+                {% if activity.estimated_minutes %}
+                    &middot; {{ activity.estimated_minutes }} min
+                {% endif %}
+
+                {% if not activity.is_published %}
+                    &middot; Teacher preview
+                {% endif %}
+            </small>
+
+        </div>
+
+        <span class="activity-arrow">&#8250;</span>
+
+    </a>
+
+{% empty %}
+
+    <article class="academic-chapter">
+        <small>Content in preparation</small>
+    </article>
+
+{% endfor %}
+
+
+            </div>
+
+        </details>
+
+        {% empty %}
+
+        <p class="muted">
+            Topics are being prepared.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

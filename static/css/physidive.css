@@ -620,3 +620,394 @@ footer strong {
     }
 }
 
+
+
+/* PHYSIDIVE ACADEMIC LEARNING STUDIO */
+
+.academic-studio {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 45px 25px;
+}
+
+.academic-studio h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: -1.5px;
+    color: #ffffff;
+}
+
+.academic-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.academic-overview article {
+    background: #172940;
+    border: 1px solid #2b4059;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.academic-overview strong {
+    display: block;
+    font-size: 36px;
+    color: #67d8ef;
+    margin-bottom: 8px;
+}
+
+.academic-overview span {
+    color: #a0b4ce;
+    font-size: 14px;
+}
+
+.academic-notice {
+    background: #172940;
+    border: 1px solid #2b4059;
+    border-radius: 14px;
+    padding: 25px;
+    margin: 25px 0 40px;
+}
+
+.curriculum-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.curriculum-options span {
+    color: #67d8ef;
+    background: #0b1729;
+    border: 1px solid #245d79;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+.academic-units {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.academic-unit {
+    background: #172940;
+    border: 1px solid #2b4059;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.academic-unit summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.academic-unit summary::-webkit-details-marker {
+    display: none;
+}
+
+.academic-unit summary:hover {
+    background: #1c344b;
+}
+
+.academic-unit[open] {
+    border-color: #3b6683;
+}
+
+.unit-number {
+    min-width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #23465b;
+    color: #67d8ef;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.unit-heading {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.unit-heading small {
+    color: #67d8ef;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.unit-heading strong {
+    color: #ffffff;
+    font-size: 19px;
+}
+
+.unit-heading .muted {
+    font-size: 13px;
+}
+
+.unit-arrow {
+    color: #67d8ef;
+    font-size: 20px;
+}
+
+.academic-unit[open] .unit-arrow {
+    transform: rotate(180deg);
+}
+
+.unit-chapters {
+    padding: 10px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.academic-chapter {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    background: #0e2035;
+    border: 1px solid #2b4059;
+    border-radius: 8px;
+}
+
+.chapter-number {
+    color: #67d8ef;
+    font-size: 14px;
+}
+
+.academic-chapter h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 0 0 7px;
+}
+
+.academic-chapter small {
+    color: #a0b4ce;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+
+    .academic-studio {
+        padding: 25px 15px;
+    }
+
+    .academic-overview {
+        gap: 8px;
+    }
+
+    .academic-overview article {
+        padding: 15px 10px;
+    }
+
+    .academic-overview strong {
+        font-size: 27px;
+    }
+
+    .academic-overview span {
+        font-size: 11px;
+    }
+
+    .academic-unit summary {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .unit-heading strong {
+        font-size: 15px;
+    }
+
+    .unit-chapters {
+        padding: 10px;
+    }
+}
+
+
+/* Academic chapter navigation */
+
+.chapter-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.chapter-link:hover,
+.chapter-link:focus-visible {
+    color: #67d8ef;
+    text-decoration: underline;
+}
+
+.academic-chapter:hover {
+    border-color: #67d8ef;
+}
+
+
+
+/* PHYSIDIVE INDIVIDUAL LEARNING STUDIO */
+
+.learning-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+.learning-sidebar {
+    background: #172940;
+    border: 1px solid #2b4059;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.learning-sidebar h3 {
+    color: #67d8ef;
+    margin-bottom: 20px;
+}
+
+.sidebar-topic {
+    border-bottom: 1px solid #2b4059;
+    padding: 15px 0;
+}
+
+.sidebar-topic summary {
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.sidebar-activity {
+    display: block;
+    padding: 14px;
+    margin-top: 8px;
+    border-radius: 7px;
+    background: #0b1729;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.sidebar-activity small {
+    display: block;
+    color: #a0b4ce;
+    margin-top: 5px;
+}
+
+.sidebar-activity.active {
+    background: #23465b;
+    border-left: 3px solid #67d8ef;
+    color: #67d8ef;
+}
+
+.sidebar-activity:hover {
+    background: #23465b;
+}
+
+.learning-main {
+    min-width: 0;
+}
+
+.video-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000000;
+    border-radius: 12px;
+    border: 1px solid #2b4059;
+}
+
+.video-player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.learning-description {
+    background: #172940;
+    border: 1px solid #2b4059;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+
+    .learning-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-main {
+        grid-row: 1;
+    }
+
+}
+
+
+
+/* Clickable learning activity rows */
+
+.activity-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    background: #0e2035;
+    border: 1px solid #2b4059;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.activity-row:hover,
+.activity-row:focus-visible {
+    background: #1c344b;
+    border-color: #67d8ef;
+}
+
+.activity-symbol {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
+    background: #23465b;
+    border-radius: 9px;
+    color: #67d8ef;
+    font-size: 20px;
+}
+
+.activity-info {
+    flex: 1;
+}
+
+.activity-info strong {
+    display: block;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.activity-info small {
+    display: block;
+    color: #a0b4ce;
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+.activity-arrow {
+    color: #67d8ef;
+    font-size: 28px;
+}
+

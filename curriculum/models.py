@@ -22,6 +22,15 @@ class AcademicLevel(models.Model):
 
 
 class Chapter(models.Model):
+
+    unit = models.ForeignKey(
+        "AcademicUnit",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="chapters"
+    )
+
     level = models.ForeignKey(
         AcademicLevel,
         on_delete=models.CASCADE,
@@ -95,3 +104,154 @@ class LearningSession(models.Model):
 
     def __str__(self):
         return self.title
+
+
+
+# Multi-curriculum academic architecture
+
+class Curriculum(models.Model):
+
+    name = models.CharField(max_length=150)
+
+    code = models.CharField(
+        max_length=30,
+        unique=True
+    )
+
+    description = models.TextField(blank=True)
+
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.name
+
+
+class AcademicUnit(models.Model):
+
+    level = models.ForeignKey(
+        AcademicLevel,
+        on_delete=models.CASCADE,
+        related_name="academic_units"
+    )
+
+    title = models.CharField(max_length=200)
+
+    description = models.TextField(blank=True)
+
+    order = models.PositiveIntegerField(default=1)
+
+    is_published = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["order"]
+        unique_together = ("level", "order")
+
+    def __str__(self):
+        return f"Class {self.level.grade} - {self.title}"
+
+
+class CurriculumMapping(models.Model):
+
+    curriculum = models.ForeignKey(
+        Curriculum,
+        on_delete=models.CASCADE,
+        related_name="chapter_mappings"
+    )
+
+    chapter = models.ForeignKey(
+        Chapter,
+        on_delete=models.CASCADE,
+        related_name="curriculum_mappings"
+    )
+
+    syllabus_reference = models.CharField(
+        max_length=200,
+        blank=True
+    )
+
+    syllabus_version = models.CharField(
+        max_length=50,
+        default="2026-27"
+    )
+
+    coverage = models.CharField(
+        max_length=20,
+        choices=[
+            ("core", "Core syllabus"),
+            ("partial", "Partial coverage"),
+            ("formative", "Formative learning"),
+            ("enrichment", "Enrichment"),
+        ],
+        default="core"
+    )
+
+    order = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["order"]
+        unique_together = (
+            "curriculum",
+            "chapter",
+            "syllabus_version"
+        )
+
+    def __str__(self):
+        return f"{self.curriculum.code} - {self.chapter.title}"
+
+
+
+# Independent academic learning activities
+
+class LearningActivity(models.Model):
+
+    ACTIVITY_TYPES = [
+        ("video", "Video lecture"),
+        ("reading", "Conceptual reading"),
+        ("pdf", "PDF notes"),
+        ("example", "Worked examples"),
+        ("practice", "Practice questions"),
+        ("simulation", "Interactive simulation"),
+        ("laboratory", "Virtual laboratory"),
+        ("assessment", "Assessment"),
+    ]
+
+    topic = models.ForeignKey(
+        Topic,
+        on_delete=models.CASCADE,
+        related_name="activities"
+    )
+
+    title = models.CharField(max_length=250)
+
+    activity_type = models.CharField(
+        max_length=30,
+        choices=ACTIVITY_TYPES
+    )
+
+    description = models.TextField(blank=True)
+
+    content = models.TextField(blank=True)
+
+    video_url = models.URLField(blank=True)
+
+    resource_url = models.URLField(blank=True)
+
+    estimated_minutes = models.PositiveIntegerField(
+        default=5
+    )
+
+    order = models.PositiveIntegerField(default=1)
+
+    is_published = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["order"]
+        unique_together = ("topic", "order")
+
+    def __str__(self):
+        return self.title
+

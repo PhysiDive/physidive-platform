@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ activity.title }} | PhysiDive
+{% endblock %}
+
+{% block content %}
+
+<section class="academic-studio">
+
+    <a class="chapter-link"
+       href="{% url 'website:class10_chapter' activity.topic.chapter.id %}">
+        &larr; Back to chapter
+    </a>
+
+    <p class="eyebrow">
+        CLASS 10 /
+        {{ activity.topic.chapter.unit.title }} /
+        {{ activity.topic.chapter.title }}
+    </p>
+
+    {% if not activity.is_published %}
+    <p class="muted">Unpublished teacher preview</p>
+    {% endif %}
+
+    <h1>{{ activity.title }}</h1>
+
+    <p class="muted">
+        {{ activity.get_activity_type_display }}
+        {% if activity.estimated_minutes %}
+        &middot; {{ activity.estimated_minutes }} min
+        {% endif %}
+    </p>
+
+    <div class="learning-layout">
+
+        <aside class="learning-sidebar">
+
+            <h3>Chapter contents</h3>
+
+            {% for topic in topics %}
+
+            <details class="sidebar-topic"
+                {% if topic.id == activity.topic_id %}
+                open
+                {% endif %}>
+
+                <summary>
+                    {{ topic.order }}. {{ topic.title }}
+                </summary>
+
+                {% for item in topic.visible_activities %}
+
+                <a href="{% url 'website:class10_activity' item.id %}"
+                   class="sidebar-activity {% if item.id == activity.id %}active{% endif %}">
+
+                    {{ topic.order }}.{{ item.order }}
+                    {{ item.title }}
+
+                    <small>
+                        {{ item.get_activity_type_display }}
+                    </small>
+
+                </a>
+
+                {% empty %}
+
+                <p class="muted">
+                    Content in preparation
+                </p>
+
+                {% endfor %}
+
+            </details>
+
+            {% endfor %}
+
+        </aside>
+
+        <div class="learning-main">
+
+            {% if activity.activity_type == "video" %}
+
+                {% if embed_url %}
+
+                <div class="video-player">
+
+                    <iframe
+                        src="{{ embed_url }}"
+                        title="{{ activity.title }}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+                <p>
+                    <a href="{{ activity.video_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Watch on YouTube
+                    </a>
+                </p>
+
+                {% else %}
+
+                <p>Video is not available.</p>
+
+                {% endif %}
+
+            {% endif %}
+
+            <article class="learning-description">
+
+                <h2>About this lesson</h2>
+
+                <p>{{ activity.description }}</p>
+
+                {{ activity.content|linebreaks }}
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
