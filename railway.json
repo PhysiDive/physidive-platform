@@ -1,7 +1,7 @@
 {
     "$schema": "https://railway.com/railway.schema.json",
     "deploy": {
-        "startCommand": "/app/.venv/bin/python manage.py migrate --noinput --settings=config.production && /app/.venv/bin/python manage.py collectstatic --noinput --settings=config.production && /app/.venv/bin/python -m gunicorn config.wsgi:application --env DJANGO_SETTINGS_MODULE=config.production --bind 0.0.0.0:$PORT --access-logfile - --error-logfile - --capture-output",
+        "startCommand": "/app/.venv/bin/python manage.py migrate --noinput --settings=config.production && /app/.venv/bin/python manage.py shell --settings=config.production -c \"from curriculum.models import AcademicLevel; from django.core.management import call_command; call_command('loaddata', 'academic_content') if not AcademicLevel.objects.exists() else print('Academic content already exists')\" && /app/.venv/bin/python manage.py collectstatic --noinput --settings=config.production && /app/.venv/bin/python -m gunicorn config.wsgi:application --env DJANGO_SETTINGS_MODULE=config.production --bind 0.0.0.0:$PORT --access-logfile - --error-logfile - --capture-output",
         "restartPolicyType": "ON_FAILURE",
         "restartPolicyMaxRetries": 3
     }

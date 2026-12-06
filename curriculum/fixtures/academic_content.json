@@ -1,0 +1,672 @@
+[
+{
+  "model": "curriculum.academiclevel",
+  "pk": 1,
+  "fields": {
+    "grade": 8,
+    "title": "Discover Physics",
+    "description": "",
+    "is_active": true
+  }
+},
+{
+  "model": "curriculum.academiclevel",
+  "pk": 2,
+  "fields": {
+    "grade": 9,
+    "title": "Explore Physics",
+    "description": "",
+    "is_active": true
+  }
+},
+{
+  "model": "curriculum.academiclevel",
+  "pk": 3,
+  "fields": {
+    "grade": 10,
+    "title": "Understand Physics",
+    "description": "",
+    "is_active": true
+  }
+},
+{
+  "model": "curriculum.academiclevel",
+  "pk": 4,
+  "fields": {
+    "grade": 11,
+    "title": "Master Physics",
+    "description": "",
+    "is_active": true
+  }
+},
+{
+  "model": "curriculum.academiclevel",
+  "pk": 5,
+  "fields": {
+    "grade": 12,
+    "title": "Advanced Physics",
+    "description": "",
+    "is_active": true
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 1,
+  "fields": {
+    "unit": 1,
+    "level": 3,
+    "title": "Units, Dimensions and Measurements",
+    "description": "",
+    "order": 1,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 2,
+  "fields": {
+    "unit": 1,
+    "level": 3,
+    "title": "Scalars, Vectors and Graphical Analysis",
+    "description": "",
+    "order": 2,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 3,
+  "fields": {
+    "unit": 2,
+    "level": 3,
+    "title": "Motion and Kinematics",
+    "description": "",
+    "order": 3,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 4,
+  "fields": {
+    "unit": 2,
+    "level": 3,
+    "title": "Force and Newton's Laws of Motion",
+    "description": "",
+    "order": 4,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 5,
+  "fields": {
+    "unit": 2,
+    "level": 3,
+    "title": "Momentum and Collisions",
+    "description": "",
+    "order": 5,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 6,
+  "fields": {
+    "unit": 2,
+    "level": 3,
+    "title": "Circular Motion and Gravitation",
+    "description": "",
+    "order": 6,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 7,
+  "fields": {
+    "unit": 2,
+    "level": 3,
+    "title": "Moments, Equilibrium and Centre of Gravity",
+    "description": "",
+    "order": 7,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 8,
+  "fields": {
+    "unit": 2,
+    "level": 3,
+    "title": "Work, Energy and Power",
+    "description": "",
+    "order": 8,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 9,
+  "fields": {
+    "unit": 2,
+    "level": 3,
+    "title": "Simple Machines",
+    "description": "",
+    "order": 9,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 10,
+  "fields": {
+    "unit": 2,
+    "level": 3,
+    "title": "Density and Pressure",
+    "description": "",
+    "order": 10,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 11,
+  "fields": {
+    "unit": 2,
+    "level": 3,
+    "title": "Energy Resources and Conservation",
+    "description": "",
+    "order": 11,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 12,
+  "fields": {
+    "unit": 3,
+    "level": 3,
+    "title": "Kinetic Theory and States of Matter",
+    "description": "",
+    "order": 12,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 13,
+  "fields": {
+    "unit": 3,
+    "level": 3,
+    "title": "Temperature, Thermal Expansion and Gas Laws",
+    "description": "",
+    "order": 13,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 14,
+  "fields": {
+    "unit": 3,
+    "level": 3,
+    "title": "Calorimetry and Changes of State",
+    "description": "",
+    "order": 14,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 15,
+  "fields": {
+    "unit": 3,
+    "level": 3,
+    "title": "Transfer of Thermal Energy",
+    "description": "",
+    "order": 15,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 16,
+  "fields": {
+    "unit": 4,
+    "level": 3,
+    "title": "Fundamentals of Oscillations and Waves",
+    "description": "",
+    "order": 16,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 17,
+  "fields": {
+    "unit": 4,
+    "level": 3,
+    "title": "Sound, Echoes and Resonance",
+    "description": "",
+    "order": 17,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 18,
+  "fields": {
+    "unit": 5,
+    "level": 3,
+    "title": "Light - Reflection",
+    "description": "",
+    "order": 18,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 19,
+  "fields": {
+    "unit": 5,
+    "level": 3,
+    "title": "Light - Refraction",
+    "description": "",
+    "order": 19,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 20,
+  "fields": {
+    "unit": 5,
+    "level": 3,
+    "title": "Lenses and Optical Instruments",
+    "description": "",
+    "order": 20,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 21,
+  "fields": {
+    "unit": 5,
+    "level": 3,
+    "title": "Human Eye and the Colourful World",
+    "description": "",
+    "order": 21,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 22,
+  "fields": {
+    "unit": 5,
+    "level": 3,
+    "title": "Dispersion and Electromagnetic Spectrum",
+    "description": "",
+    "order": 22,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 23,
+  "fields": {
+    "unit": 6,
+    "level": 3,
+    "title": "Electric Charge and Electrostatics",
+    "description": "",
+    "order": 23,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 24,
+  "fields": {
+    "unit": 6,
+    "level": 3,
+    "title": "Current Electricity and Electrical Circuits",
+    "description": "",
+    "order": 24,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 25,
+  "fields": {
+    "unit": 6,
+    "level": 3,
+    "title": "Electrical Power, Heating and Household Circuits",
+    "description": "",
+    "order": 25,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 26,
+  "fields": {
+    "unit": 6,
+    "level": 3,
+    "title": "Magnetic Effects of Electric Current",
+    "description": "",
+    "order": 26,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 27,
+  "fields": {
+    "unit": 6,
+    "level": 3,
+    "title": "Electromagnetic Induction, Motors and Generators",
+    "description": "",
+    "order": 27,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 28,
+  "fields": {
+    "unit": 6,
+    "level": 3,
+    "title": "Alternating Current and Transformers",
+    "description": "",
+    "order": 28,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 29,
+  "fields": {
+    "unit": 7,
+    "level": 3,
+    "title": "Atomic and Nuclear Structure",
+    "description": "",
+    "order": 29,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 30,
+  "fields": {
+    "unit": 7,
+    "level": 3,
+    "title": "Radioactivity",
+    "description": "",
+    "order": 30,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 31,
+  "fields": {
+    "unit": 7,
+    "level": 3,
+    "title": "Nuclear Fission, Fusion and Applications",
+    "description": "",
+    "order": 31,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.chapter",
+  "pk": 32,
+  "fields": {
+    "unit": 8,
+    "level": 3,
+    "title": "Astronomy, Stars and the Universe",
+    "description": "",
+    "order": 32,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.topic",
+  "pk": 1,
+  "fields": {
+    "chapter": 18,
+    "title": "Introduction to Light",
+    "description": "",
+    "order": 1
+  }
+},
+{
+  "model": "curriculum.topic",
+  "pk": 2,
+  "fields": {
+    "chapter": 18,
+    "title": "Laws of Reflection",
+    "description": "",
+    "order": 2
+  }
+},
+{
+  "model": "curriculum.topic",
+  "pk": 3,
+  "fields": {
+    "chapter": 18,
+    "title": "Plane Mirrors",
+    "description": "",
+    "order": 3
+  }
+},
+{
+  "model": "curriculum.topic",
+  "pk": 4,
+  "fields": {
+    "chapter": 18,
+    "title": "Spherical Mirrors",
+    "description": "",
+    "order": 4
+  }
+},
+{
+  "model": "curriculum.topic",
+  "pk": 5,
+  "fields": {
+    "chapter": 18,
+    "title": "Image Formation and Ray Diagrams",
+    "description": "",
+    "order": 5
+  }
+},
+{
+  "model": "curriculum.topic",
+  "pk": 6,
+  "fields": {
+    "chapter": 18,
+    "title": "Cartesian Sign Convention",
+    "description": "",
+    "order": 6
+  }
+},
+{
+  "model": "curriculum.topic",
+  "pk": 7,
+  "fields": {
+    "chapter": 18,
+    "title": "Mirror Formula and Magnification",
+    "description": "",
+    "order": 7
+  }
+},
+{
+  "model": "curriculum.topic",
+  "pk": 8,
+  "fields": {
+    "chapter": 18,
+    "title": "Numerical Problem Solving",
+    "description": "",
+    "order": 8
+  }
+},
+{
+  "model": "curriculum.topic",
+  "pk": 9,
+  "fields": {
+    "chapter": 18,
+    "title": "Chapter Assessment",
+    "description": "",
+    "order": 9
+  }
+},
+{
+  "model": "curriculum.curriculum",
+  "pk": 1,
+  "fields": {
+    "name": "CBSE / NCERT",
+    "code": "CBSE",
+    "description": "",
+    "is_active": true
+  }
+},
+{
+  "model": "curriculum.curriculum",
+  "pk": 2,
+  "fields": {
+    "name": "ICSE",
+    "code": "ICSE",
+    "description": "",
+    "is_active": true
+  }
+},
+{
+  "model": "curriculum.curriculum",
+  "pk": 3,
+  "fields": {
+    "name": "Cambridge IGCSE Core",
+    "code": "IGCSE_CORE",
+    "description": "",
+    "is_active": true
+  }
+},
+{
+  "model": "curriculum.curriculum",
+  "pk": 4,
+  "fields": {
+    "name": "Cambridge IGCSE Extended",
+    "code": "IGCSE_EXTENDED",
+    "description": "",
+    "is_active": true
+  }
+},
+{
+  "model": "curriculum.academicunit",
+  "pk": 1,
+  "fields": {
+    "level": 3,
+    "title": "Mathematical and Experimental Foundations",
+    "description": "",
+    "order": 1,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.academicunit",
+  "pk": 2,
+  "fields": {
+    "level": 3,
+    "title": "Classical Mechanics",
+    "description": "",
+    "order": 2,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.academicunit",
+  "pk": 3,
+  "fields": {
+    "level": 3,
+    "title": "Thermal Physics",
+    "description": "",
+    "order": 3,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.academicunit",
+  "pk": 4,
+  "fields": {
+    "level": 3,
+    "title": "Oscillations and Waves",
+    "description": "",
+    "order": 4,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.academicunit",
+  "pk": 5,
+  "fields": {
+    "level": 3,
+    "title": "Optics",
+    "description": "",
+    "order": 5,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.academicunit",
+  "pk": 6,
+  "fields": {
+    "level": 3,
+    "title": "Electricity and Electromagnetism",
+    "description": "",
+    "order": 6,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.academicunit",
+  "pk": 7,
+  "fields": {
+    "level": 3,
+    "title": "Modern and Nuclear Physics",
+    "description": "",
+    "order": 7,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.academicunit",
+  "pk": 8,
+  "fields": {
+    "level": 3,
+    "title": "Space Physics",
+    "description": "",
+    "order": 8,
+    "is_published": false
+  }
+},
+{
+  "model": "curriculum.learningactivity",
+  "pk": 1,
+  "fields": {
+    "topic": 1,
+    "title": "Introduction to Light - Video Lecture (Preview)",
+    "activity_type": "video",
+    "description": "PhysiDive video player demonstration.",
+    "content": "",
+    "video_url": "https://www.youtube.com/watch?v=Zc5LD5eXwnE",
+    "resource_url": "",
+    "estimated_minutes": 0,
+    "order": 1,
+    "is_published": false,
+    "created_at": "2026-12-04T09:19:36.160Z",
+    "updated_at": "2026-12-04T09:19:36.160Z"
+  }
+}
+]
