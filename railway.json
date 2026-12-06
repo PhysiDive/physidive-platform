@@ -1,10 +1,7 @@
 {
     "$schema": "https://railway.com/railway.schema.json",
     "deploy": {
-        "preDeployCommand": [
-            "/app/.venv/bin/python manage.py migrate --settings=config.production"
-        ],
-        "startCommand": "/app/.venv/bin/python -m django --version && /app/.venv/bin/python manage.py collectstatic --noinput --settings=config.production && /app/.venv/bin/python -m gunicorn config.wsgi:application --env DJANGO_SETTINGS_MODULE=config.production --bind 0.0.0.0:$PORT",
+        "startCommand": "/app/.venv/bin/python manage.py migrate --noinput --settings=config.production && /app/.venv/bin/python manage.py collectstatic --noinput --settings=config.production && /app/.venv/bin/python -m gunicorn config.wsgi:application --env DJANGO_SETTINGS_MODULE=config.production --bind 0.0.0.0:$PORT --access-logfile - --error-logfile - --capture-output",
         "restartPolicyType": "ON_FAILURE",
         "restartPolicyMaxRetries": 3
     }
